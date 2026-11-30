@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FarmLink | Login & Register</title>
+    <link rel="stylesheet" href="login_register.css" />
+    <!-- FarmLink favicon / pinned tab icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#2e7d32" />
+  </head>
+  <body>
+    <div class="top">
+      <img src="imgs/logo.png" alt="logo" /><span class="farmlinkSpan"
+        >FarmLink</span
+      >
+      >
+    </div>
+    <div class="card">
+      <div id="loginPanel">
+        <h2>Login</h2>
+        <p class="sub">Welcome back</p>
+        <form id="loginForm" novalidate>
+          <div class="group">
+            <label>Email <i>*</i></label
+            ><input
+              id="loginEmail"
+              type="email"
+              placeholder="Enter your email"
+            />
+            <div id="loginEmailErr" class="err"></div>
+          </div>
+          <div class="group">
+            <label>Password <i>*</i></label>
+            <div class="pass-wrap">
+              <input
+                id="loginPass"
+                type="password"
+                placeholder="Enter your password"
+              /><button
+                type="button"
+                class="eye"
+                data-eye="loginPass"
+                aria-label="Show password"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <div id="loginPassErr" class="err"></div>
+            <a class="forgot" href="forgotpass.html">Forgot password?</a>
+          </div>
+          <button type="button" class="btn" id="loginBtn">Login</button>
+          <div id="loginFeed" class="feedback"></div>
+        </form>
+        <div class="linkrow">
+          New to FarmLink?
+          <button type="button" id="toRegister">Register</button>
+        </div>
+      </div>
+      <div id="registerPanel" class="hidden">
+        <h2>Register</h2>
+        <p class="sub">Create your account — * means required</p>
+        <form id="registerForm" novalidate>
+          <div class="photo">
+            <div class="avatar" id="avatar">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"
+                />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              <span class="avatar-badge"
+                ><svg viewBox="0 0 24 24">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" /></svg
+              ></span>
+            </div>
+            <button type="button" id="photoBtn">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"
+                />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              Add photo (optional)
+            </button>
+            <input
+              type="file"
+              id="photoInput"
+              accept="image/*"
+              style="display: none"
+            />
+          </div>
+          <div class="group">
+            <label>Account Type <i>*</i></label
+            ><select id="role">
+              <option value="buyer">Buyer</option>
+              <option value="seller">Seller / Farmer</option>
+              <option value="driver">Delivery Driver</option>
+            </select>
+          </div>
+          <div class="group">
+            <label>Full Name <i>*</i></label
+            ><input id="fullname" placeholder="Your full name" />
+            <div id="fullnameErr" class="err"></div>
+          </div>
+          <div class="group">
+            <label>Email <i>*</i></label
+            ><input id="email" type="email" placeholder="Enter your email" />
+            <div id="emailErr" class="err"></div>
+          </div>
+          <div class="group">
+            <label>Phone Number <i>*</i></label
+            ><input id="phone" type="tel" placeholder="071 123 4567" />
+            <div id="phoneErr" class="err"></div>
+          </div>
+          <div class="group">
+            <label>Password <i>*</i></label>
+            <div class="pass-wrap">
+              <input
+                id="regPass"
+                type="password"
+                placeholder="Create a password"
+              /><button
+                type="button"
+                class="eye"
+                data-eye="regPass"
+                aria-label="Show password"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <div id="regPassErr" class="err"></div>
+          </div>
+          <div class="pass-rules" id="passRules">
+            <div class="rules-title">Password must include:</div>
+            <ul>
+              <li id="ruleLen">• At least 8 characters <span>X</span></li>
+              <li id="ruleNum">• At least 1 number <span>X</span></li>
+              <li id="ruleCap">• At least 1 capital letter <span>X</span></li>
+              <li id="ruleSym">
+                • At least 1 symbol ($, !, etc.) <span>X</span>
+              </li>
+              <li id="ruleMatch" class="match-line">
+                Passwords don't match <span>X</span>
+              </li>
+            </ul>
+          </div>
+          <div class="group">
+            <label>Confirm Password <i>*</i></label>
+            <div class="pass-wrap">
+              <input
+                id="confirmPass"
+                type="password"
+                placeholder="Confirm your password"
+              /><button
+                type="button"
+                class="eye"
+                data-eye="confirmPass"
+                aria-label="Show password"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <div id="confirmErr" class="err"></div>
+          </div>
+          <div id="sellerBox" class="box hidden">
+            <h4>🌾 Seller Verification</h4>
+            <div class="group">
+              <label>Seller ID <i>*</i></label
+              ><input id="sellerId" placeholder="e.g. 9001011234087" />
+              <div id="sellerIdErr" class="err"></div>
+            </div>
+            <div class="group">
+              <label>Farm Location <i>*</i></label
+              ><input id="farmLoc" placeholder="e.g. Polokwane" />
+              <div id="farmLocErr" class="err"></div>
+            </div>
+            <label class="check"
+              ><input type="checkbox" id="sellerCheck" /> I confirm seller
+              details are correct</label
+            >
+            <div id="sellerCheckErr" class="err"></div>
+          </div>
+          <div id="driverBox" class="box hidden">
+            <h4>🚗 Driver Verification</h4>
+            <div class="group">
+              <label>Vehicle Make <i>*</i></label
+              ><input id="vehMake" placeholder="e.g. Toyota Hilux" />
+              <div id="vehMakeErr" class="err"></div>
+            </div>
+            <div class="group">
+              <label>Vehicle Year <i>*</i></label
+              ><input id="vehYear" type="number" placeholder="e.g. 2018" />
+              <div id="vehYearErr" class="err"></div>
+            </div>
+            <div class="group">
+              <label>Vehicle Plate <i>*</i></label
+              ><input id="vehPlate" placeholder="e.g. ABC 123 GP" />
+              <div id="vehPlateErr" class="err"></div>
+            </div>
+            <div class="group">
+              <label>Driver Area <i>*</i></label
+              ><input id="driverArea" placeholder="Area you deliver in" />
+              <div id="driverAreaErr" class="err"></div>
+            </div>
+            <div class="group">
+              <label>Driver's Licence <i>*</i></label
+              ><input id="licence" type="file" accept="image/*,.pdf" />
+              <div id="licenceErr" class="err"></div>
+            </div>
+            <div class="group">
+              <label>Proof of Address <i>*</i></label
+              ><input id="addressDoc" type="file" accept="image/*,.pdf" />
+              <div id="addressErr" class="err"></div>
+            </div>
+            <div class="group">
+              <label>Bank Details <i>*</i></label
+              ><input id="bank" placeholder="Bank, account number, branch" />
+              <div id="bankErr" class="err"></div>
+            </div>
+            <label class="check"
+              ><input type="checkbox" id="driverCheck" /> I confirm driver
+              details are correct</label
+            >
+            <div id="driverCheckErr" class="err"></div>
+          </div>
+          <label class="check"
+            ><input type="checkbox" id="agree" />
+            <span
+              >I agree to the
+              <button type="button" onclick="openModal('terms')">
+                Terms of Use
+              </button>
+              and
+              <button type="button" onclick="openModal('privacy')">
+                Privacy Policy
+              </button></span
+            ></label
+          >
+          <div id="agreeErr" class="err"></div>
+          <button type="button" class="btn" id="registerBtn">Register</button>
+          <div id="regFeed" class="feedback"></div>
+        </form>
+        <div class="linkrow">
+          Already a member? <button type="button" id="toLogin">Login</button>
+        </div>
+      </div>
+      <div id="verifyPanel" class="hidden">
+        <h2>Verify Email</h2>
+        <p class="sub">Code sent to <b id="verifyLabel"></b></p>
+        <div class="group">
+          <label>Verification Code <i>*</i></label
+          ><input id="code" placeholder="Enter code" />
+          <div id="codeErr" class="err"></div>
+        </div>
+        <button type="button" class="btn" id="verifyBtn">
+          Verify & Continue
+        </button>
+        <div class="linkrow">
+          <button type="button" id="resendBtn">Resend code</button> •
+          <button type="button" id="backLogin">Back to Login</button>
+        </div>
+        <div id="verifyFeed" class="feedback"></div>
+      </div>
+    </div>
+    <div id="terms" class="modal hidden">
+      <div>
+        <button class="x" onclick="closeModal('terms')">✕</button>
+        <h3>Terms of Use</h3>
+        <p>
+          Use FarmLink fairly. Give correct info. Sellers list real products.
+          Drivers deliver safely. We can suspend accounts that break rules.
+        </p>
+        <button type="button" class="btn" onclick="acceptTerms('terms')">
+          OK, I Understand
+        </button>
+      </div>
+    </div>
+    <div id="privacy" class="modal hidden">
+      <div>
+        <button class="x" onclick="closeModal('privacy')">✕</button>
+        <h3>Privacy Policy</h3>
+        <p>
+          We collect name, email, phone and verification docs only to run your
+          account, verify you, and process orders/payments. We do not sell your
+          info.
+        </p>
+        <button type="button" class="btn" onclick="acceptTerms('privacy')">
+          OK, I Understand
+        </button>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
+    <script src="login_register.js"></script>
+  </body>
+</html>

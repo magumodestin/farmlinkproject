@@ -1,0 +1,83 @@
+/* verification.css - Verify Your Account page (centered card) */
+
+/* Logo top-left, above the card */
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 14px 5%;
+  z-index: 2;
+}
+.navbar .logo {
+  display: inline-block;
+}
+.navbar .logo svg {
+  width: 230px;
+  height: auto;
+}
+
+/* Centre the card in the middle of the screen */
+section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 90px 1rem 2rem;
+}
+
+/* The white card - all text centred */
+.verifybox {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  padding: 2.4rem 2rem 2rem;
+  text-align: center;
+}
+
+.verifybox h1 {
+  margin: 0 0 1rem;
+  font-size: 1.9rem;
+  color: #0f172a;
+  text-align: center;
+}
+
+.verifybox p {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: #555;
+  text-align: center;
+}
+
+.verifybox p strong {
+  color: #0f172a;
+  word-break: break-all;
+}
+
+/* Links under the button: readable green instead of bright lime */
+.verifybox .link-btn {
+  color: #16a34a;
+  text-align: center;
+}
+.verifybox .link-btn:hover {
+  color: #128a3e;
+}
+.verifybox .link-btn:disabled {
+  color: #888;
+}
+
+/* Small screens: slightly smaller code boxes so all 6 fit */
+@media (max-width: 420px) {
+  .verifybox {
+    padding: 2rem 1rem 1.5rem;
+  }
+  .verifybox .code-row {
+    gap: 6px;
+  }
+  .verifybox .code-row input {
+    width: 38px;
+    height: 46px;
+  }
+}
