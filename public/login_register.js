@@ -319,6 +319,7 @@ $("verifyBtn").onclick = async () => {
     if (error) throw error;
     feed("verifyFeed", "Verified! Opening FarmLink...");
     const role = $("role").value;
+    try { localStorage.setItem("farmlinkLastRole", role); } catch (_) {}
     const page =
       role === "seller"
         ? "sell-products.html"
@@ -371,6 +372,7 @@ $("loginBtn").onclick = async () => {
       .eq("id", data.user.id)
       .single();
     const role = prof?.role || "buyer";
+    try { localStorage.setItem("farmlinkLastRole", role); } catch (_) {}
     const page =
       role === "seller"
         ? "sell-products.html"

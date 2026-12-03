@@ -163,6 +163,7 @@ export function AuthProvider({ children }) {
       setLoading(false)
       return
     }
+    try { localStorage.setItem('farmlinkLastRole', base.role) } catch { /* ignore */ }
     setUser((prev) => (prev && prev.id === base.id ? prev : base))
     setOffline(typeof navigator !== 'undefined' && navigator.onLine === false)
     setLoading(false)
@@ -171,7 +172,9 @@ export function AuthProvider({ children }) {
     try {
       const profile = await withRetry(() => fetchProfile(session.user.id), deadline, () => id === run.current && setOffline(true))
       if (id !== run.current) return
-      setUser(mergeUser(base, profile))
+      const merged = mergeUser(base, profile)
+      try { localStorage.setItem('farmlinkLastRole', merged.role) } catch { /* ignore */ }
+      setUser(merged)
       setOffline(false)
     } catch (err) {
       if (id !== run.current) return
@@ -208,6 +211,7 @@ export function AuthProvider({ children }) {
     }
     try {
       localStorage.removeItem('farmlinkUser')
+      localStorage.removeItem('farmlinkLastRole')
       if (notice) sessionStorage.setItem('farmlinkLoggedOut', '1')
     } catch {
       /* ignore */

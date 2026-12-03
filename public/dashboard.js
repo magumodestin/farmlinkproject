@@ -5,7 +5,7 @@ function initials(name) {
 
 async function logout() {
   await supabaseClient.auth.signOut();
-  try { localStorage.removeItem('farmlinkUser'); } catch (_) {}
+  try { localStorage.removeItem('farmlinkUser'); localStorage.removeItem('farmlinkLastRole'); } catch (_) {}
   window.location.href = 'login_register.html';
 }
 

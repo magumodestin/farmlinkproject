@@ -230,6 +230,7 @@
         } catch (e) {}
         try {
           localStorage.removeItem("farmlinkUser");
+          localStorage.removeItem("farmlinkLastRole");
           sessionStorage.setItem("farmlinkLoggedOut", "1");
         } catch (e) {}
         window.location.replace("home.html");

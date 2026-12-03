@@ -669,6 +669,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     CURRENT_USER = user;
     window.CURRENT_USER = user;
+    try { localStorage.setItem('farmlinkLastRole', user.role); } catch (_) {}
 
     setupTabs();
     setupProductForm();

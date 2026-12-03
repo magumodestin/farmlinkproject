@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarmLink - Offline</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#2e7d32" />
+  <style>
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#f4f9f5;color:#1b3a24;text-align:center;padding:24px;box-sizing:border-box}
+    .box{max-width:360px}
+    h1{font-size:22px;margin:14px 0 8px}
+    p{color:#4d6b57;line-height:1.5}
+    button{background:#2e7d32;color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:15px;font-weight:600;cursor:pointer;margin-top:10px}
+    #msg{display:none}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div style="font-size:48px">📡</div>
+    <div id="redirecting"><p>Opening FarmLink…</p></div>
+    <div id="msg">
+      <h1>⚠️ You're offline</h1>
+      <p>FarmLink can't reach the internet right now, and there's no saved page to show yet. Connect to the internet and try again.</p>
+      <button onclick="location.reload()">Try again</button>
+    </div>
+  </div>
+  <script>
+    // Send the user to where they last logged in: buyer -> dashboard.html, seller -> sell-products.html, etc.
+    var PAGE = { buyer: '/dashboard.html', seller: '/sell-products.html', driver: '/driver-dashboard.html', admin: '/admin.html' };
+    var role = null;
+    try { role = localStorage.getItem('farmlinkLastRole'); } catch (e) {}
+    function showMsg() {
+      document.getElementById('redirecting').style.display = 'none';
+      document.getElementById('msg').style.display = 'block';
+    }
+    if (role && PAGE[role]) {
+      location.replace(PAGE[role]);
+    } else if (window.caches) {
+      caches.match('/home.html').then(function (hit) {
+        if (hit) location.replace('/home.html?offline=1'); else showMsg();
+      }).catch(showMsg);
+    } else {
+      showMsg();
+    }
+    // when the connection returns, go back to normal
+    window.addEventListener('online', function () { location.reload(); });
+  </script>
+</body>
+</html>
